@@ -4,7 +4,8 @@ import { faEnvelope, faLocationDot } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import useWeb3Forms from "@web3forms/react";
 import Link from "next/link";
-import { useForm } from "react-hook-form";
+import { useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
 
 import { Input } from "./input";
 import { Socials } from "./socials";
@@ -24,18 +25,19 @@ type Form = {
 };
 
 export const Contact = () => {
+  const [sent, setSent] = useState(false);
   const {
     register,
-    watch,
+    control,
     handleSubmit,
-    reset,
-    formState: { isSubmitting, isSubmitSuccessful },
-  } = useForm<Form>();
+    formState: { isSubmitting },
+  } = useForm<Form>({ defaultValues: { name: "", email: "", message: "" } });
+  const values = useWatch({ control });
 
   const { submit } = useWeb3Forms({
     access_key: "3ad8712e-b5d5-4e68-a4d4-a99b1b429c98",
     settings: { from_name: "drewxs.dev" },
-    onSuccess: () => reset(),
+    onSuccess: () => setSent(true),
     onError: console.error,
   });
 
@@ -65,12 +67,12 @@ export const Contact = () => {
               <Socials />
             </div>
           </div>
-          {!isSubmitSuccessful && (
+          {!sent && (
             <form id="contact-form" className="contact-col contact-form" onSubmit={handleSubmit(submit)}>
               <Input
                 type="text"
                 label="Name"
-                value={watch("name")}
+                value={values.name}
                 {...register("name", { required: true })}
                 required
                 fullwidth
@@ -78,7 +80,7 @@ export const Contact = () => {
               <Input
                 type="email"
                 label="Email"
-                value={watch("email")}
+                value={values.email}
                 {...register("email", { required: true })}
                 required
                 fullwidth
@@ -86,7 +88,7 @@ export const Contact = () => {
               <Input
                 type="text"
                 label="Message"
-                value={watch("message")}
+                value={values.message}
                 {...register("message", { required: true })}
                 required
                 fullwidth
@@ -97,7 +99,7 @@ export const Contact = () => {
               </button>
             </form>
           )}
-          {isSubmitSuccessful && <div className="contact-col">{data.success}</div>}
+          {sent && <div className="contact-col">{data.success}</div>}
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics } from "@vercel/analytics/next";
 import { Metadata, Viewport } from "next";
 import { Source_Code_Pro } from "next/font/google";
 
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     description: meta.description,
     url: meta.domain,
     siteName: meta.siteName,
-    images: [{ url: `/og-1260x630.jpg`, width: 1260, height: 630 }],
+    images: [{ url: "/og-1200x630.jpg", width: 1200, height: 630 }],
     locale: "en_US",
     type: "website",
   },
@@ -42,14 +42,14 @@ export const metadata: Metadata = {
 
 const Layout = ({ children }: Wrapper) => {
   return (
-    <html className={sourceCodePro.className} lang="en">
-      <Analytics />
+    <html className={sourceCodePro.className} lang="en" suppressHydrationWarning>
       <body>
         <Providers>
           <Navbar />
           <main>{children}</main>
           <Footer />
         </Providers>
+        <Analytics />
       </body>
     </html>
   );

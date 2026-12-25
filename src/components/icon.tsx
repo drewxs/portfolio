@@ -1,6 +1,6 @@
 import clsx from "clsx";
 
-// Font Awesome Free, CC BY 4.0: https://fontawesome.com/license/free
+// All but terminal: Font Awesome Free, CC BY 4.0: https://fontawesome.com/license/free
 const icons = {
   chevron: {
     viewBox: "0 0 320 512",
@@ -21,6 +21,10 @@ const icons = {
   location: {
     viewBox: "0 0 384 512",
     path: "M0 188.6C0 84.4 86 0 192 0S384 84.4 384 188.6c0 119.3-120.2 262.3-170.4 316.8-11.8 12.8-31.5 12.8-43.3 0-50.2-54.5-170.4-197.5-170.4-316.8zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z",
+  },
+  terminal: {
+    viewBox: "0 0 448 512",
+    path: "M64 32C28.7 32 0 60.7 0 96v320c0 35.3 28.7 64 64 64h320c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM120 138l118 118-118 118-34-34 84-84-84-84zM232 326h128v48H232z",
   },
 };
 

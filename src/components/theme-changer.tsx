@@ -20,7 +20,7 @@ export const ThemeChanger = () => {
   return (
     <button
       type="button"
-      className="relative ml-8 flex size-6 cursor-pointer items-center justify-center"
+      className="relative ml-4 flex size-6 cursor-pointer items-center justify-center max-xs:ml-2"
       aria-label="Toggle theme"
       onClick={handleThemeToggle}
     >

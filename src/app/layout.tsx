@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 
 const Layout = ({ children }: Wrapper) => {
   return (
-    <html className={sourceCodePro.className} lang="en" suppressHydrationWarning>
+    <html className={sourceCodePro.className} lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="min-h-screen">
         <Providers>
           <Navbar />

@@ -13,7 +13,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "format": "prettier --write --cache .",
     "clean": "rm -rf .next",
     "lint-staged": "lint-staged",

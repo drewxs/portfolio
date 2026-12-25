@@ -2,26 +2,10 @@
 
 import { SubmitEvent, useState } from "react";
 
+import { contact } from "@/data";
+import { sendMessage } from "@/utils/send-message";
+
 import { Input } from "./input";
-
-const data = {
-  success: `Thanks for reaching out!\nI will respond as soon as I get a chance!`,
-  error: `Something went wrong, please try again or send me an email instead.`,
-};
-
-const sendMessage = async (form: FormData) => {
-  const res = await fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
-      ...Object.fromEntries(form),
-      access_key: "3ad8712e-b5d5-4e68-a4d4-a99b1b429c98",
-      from_name: "drewxs.dev",
-    }),
-  });
-  const { success, message } = await res.json();
-  if (!success) throw new Error(message);
-};
 
 export const ContactForm = () => {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -30,7 +14,7 @@ export const ContactForm = () => {
     e.preventDefault();
     setStatus("sending");
     try {
-      await sendMessage(new FormData(e.currentTarget));
+      await sendMessage(Object.fromEntries(new FormData(e.currentTarget)));
       setStatus("sent");
     } catch (error) {
       console.error(error);
@@ -41,7 +25,7 @@ export const ContactForm = () => {
   if (status === "sent") {
     return (
       <div className="w-full basis-1/2 pr-10 whitespace-pre-wrap" role="status">
-        {data.success}
+        {contact.success}
       </div>
     );
   }
@@ -63,7 +47,7 @@ export const ContactForm = () => {
       </button>
       {status === "error" && (
         <p className="mt-4" role="alert">
-          {data.error}
+          {contact.error}
         </p>
       )}
     </form>

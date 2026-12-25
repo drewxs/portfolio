@@ -1,11 +1,8 @@
 import clsx from "clsx";
 
-import { Icon, IconName } from "./icon";
+import { socials } from "@/data";
 
-const links: { label: string; href: string; icon: IconName }[] = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/drewxs", icon: "linkedin" },
-  { label: "GitHub", href: "https://github.com/drewxs", icon: "github" },
-];
+import { Icon } from "./icon";
 
 export const Socials = ({
   className,
@@ -16,7 +13,7 @@ export const Socials = ({
 }) => {
   return (
     <div className={clsx("flex gap-4", className)}>
-      {links.map(({ label, href, icon }) => (
+      {socials.map(({ label, href, icon }) => (
         <a
           className="group flex transition-opacity hover:opacity-50 dark:hover:opacity-100"
           href={href}

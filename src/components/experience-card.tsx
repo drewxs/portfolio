@@ -1,5 +1,4 @@
 import clsx from "clsx";
-import Link from "next/link";
 
 import { Experience } from "@/types";
 
@@ -15,15 +14,15 @@ export const ExperienceCard = ({ experience }: { experience: Experience }) => {
         "not-last:after:animate-halo not-last:after:bg-foreground not-last:after:absolute not-last:after:inset-x-0 not-last:after:top-[calc(100%-0.5rem+2px)] not-last:after:mx-auto not-last:after:size-4 not-last:after:rounded-full",
       )}
     >
-      <h2 className="absolute -top-12 -left-[2.6rem] text-[2rem] font-bold opacity-10 max-sm:left-0">{year}</h2>
+      <p className="absolute -top-12 -left-[2.6rem] text-[2rem] font-bold opacity-10 max-sm:left-0">{year}</p>
       <h3 className="text-[1.75rem] font-medium">{title}</h3>
-      <Link
+      <a
         className="hover:text-primary focus:text-primary mb-3 inline-flex opacity-50 transition-colors"
         href={url}
         target="_blank"
       >
         {company}
-      </Link>
+      </a>
       <p className="mb-2 max-w-[100ch] whitespace-pre-wrap opacity-70">{description}</p>
     </div>
   );

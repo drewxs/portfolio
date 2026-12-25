@@ -3,7 +3,7 @@ import { Socials } from "./socials";
 
 export const Footer = () => {
   return (
-    <section className="flex w-full items-center justify-center py-8">
+    <footer className="flex w-full items-center justify-center py-8">
       <Container>
         <div className="bg-primary h-[0.0625rem]" />
         <div className="mt-6 flex w-full items-center justify-between max-xs:flex-col max-xs:items-start">
@@ -11,6 +11,6 @@ export const Footer = () => {
           <Socials />
         </div>
       </Container>
-    </section>
+    </footer>
   );
 };

@@ -1,11 +1,11 @@
-import { faGithubSquare, faLinkedin } from "@fortawesome/free-brands-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import clsx from "clsx";
 import Link from "next/link";
 
-const links = [
-  { href: "https://www.linkedin.com/in/drewxs", icon: faLinkedin },
-  { href: "https://github.com/drewxs", icon: faGithubSquare },
+import { Icon, IconName } from "./icon";
+
+const links: { href: string; icon: IconName }[] = [
+  { href: "https://www.linkedin.com/in/drewxs", icon: "linkedin" },
+  { href: "https://github.com/drewxs", icon: "github" },
 ];
 
 export const Socials = ({
@@ -24,9 +24,9 @@ export const Socials = ({
           target="_blank"
           key={href}
         >
-          <FontAwesomeIcon
-            className={clsx("my-auto h-6 transition-[filter] dark:group-hover:brightness-300", iconClassName)}
-            icon={icon}
+          <Icon
+            className={clsx("h-6 w-[1.25em] transition-[filter] dark:group-hover:brightness-300", iconClassName)}
+            name={icon}
           />
         </Link>
       ))}

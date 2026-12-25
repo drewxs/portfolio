@@ -1,7 +1,7 @@
-import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Endpoints } from "@octokit/types";
 import Link from "next/link";
+
+import { Icon } from "./icon";
 
 type RepoType = Endpoints["GET /user/repos"]["response"]["data"][0];
 
@@ -17,14 +17,11 @@ export const RepoCard = ({ repo }: { repo: RepoType }) => {
         target="_blank"
       >
         View Repository
-        <FontAwesomeIcon
-          icon={faChevronRight}
-          className="my-auto ml-[0.5em] h-[1em] w-0 opacity-0 transition-[opacity,width] md:group-hover:w-[1em] md:group-hover:opacity-100"
+        <Icon
+          name="chevron"
+          className="ml-[0.5em] h-[1em] w-0 opacity-0 transition-[opacity,width] md:group-hover:w-[1em] md:group-hover:opacity-100"
         />
-        <FontAwesomeIcon
-          icon={faChevronRight}
-          className="my-auto h-[1em] transition-[margin] md:group-hover:-ml-[0.4em]"
-        />
+        <Icon name="chevron" className="h-[1em] w-[1.25em] transition-[margin] md:group-hover:-ml-[0.4em]" />
       </Link>
     </div>
   );

@@ -1,12 +1,11 @@
 "use client";
 
-import { faEnvelope, faLocationDot } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import useWeb3Forms from "@web3forms/react";
 import Link from "next/link";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
+import { Icon } from "./icon";
 import { Input } from "./input";
 import { Section } from "./section";
 import { Socials } from "./socials";
@@ -56,12 +55,12 @@ export const Contact = () => {
                 className="hover:text-primary focus:text-primary flex transition-colors"
                 href={`mailto:${data.email}`}
               >
-                <FontAwesomeIcon className="my-auto h-[1em] w-[1em]" icon={faEnvelope} />
+                <Icon className="size-[1em]" name="envelope" />
               </Link>
               <p className="ml-4 max-w-[100ch]">{data.email}</p>
             </div>
             <div className="mb-5 flex items-center">
-              <FontAwesomeIcon className="my-auto h-[1em] w-[1em]" icon={faLocationDot} />
+              <Icon className="size-[1em]" name="location" />
               <p className="ml-4 max-w-[100ch]">{data.location}</p>
             </div>
           </div>

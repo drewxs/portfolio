@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant floating (&:where(.field:not(:has(:placeholder-shown:not(:focus))) *));
 
 @theme {
   --color-*: initial;
@@ -19,14 +20,7 @@
   --default-transition-duration: 500ms;
   --default-transition-timing-function: cubic-bezier(0.4, 1, 0.7, 1);
 
-  --animate-blink: blink 1s cubic-bezier(0.4, 1, 0.7, 1) infinite;
   --animate-halo: halo 2s ease-out infinite;
-
-  @keyframes blink {
-    50% {
-      opacity: 0;
-    }
-  }
 
   @keyframes halo {
     0% {
@@ -98,9 +92,45 @@
     *,
     *::before,
     *::after {
+      animation-delay: 0ms !important;
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+@layer components {
+  .typed {
+    animation: reveal 1ms var(--delay) backwards;
+
+    &::after {
+      content: "|";
+      position: absolute;
+      margin-left: -0.25em;
+      visibility: hidden;
+      animation:
+        caret var(--hold) var(--delay) var(--fill),
+        blink 1s var(--default-transition-timing-function) var(--delay) infinite;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    visibility: hidden;
+  }
+}
+
+@keyframes caret {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
   }
 }

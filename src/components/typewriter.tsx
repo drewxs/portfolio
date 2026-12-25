@@ -1,47 +1,26 @@
-"use client";
-
-import clsx from "clsx";
-import { useEffect, useState } from "react";
-
-import { sleep } from "@/utils";
+import { CSSProperties } from "react";
 
 type Props = {
   text: string;
-  speed?: number;
-  delay?: number;
+  delay: number;
+  speed: number;
+  hold?: number;
   linger?: boolean;
-  lingerDuration?: number;
 };
 
-export const Typewriter = ({ text, speed = 50, delay = 200, linger = false, lingerDuration = 1000 }: Props) => {
-  const [currentText, setCurrentText] = useState("");
-  const [isTyping, setIsTyping] = useState(false);
+export const Typewriter = ({ text, delay, speed, hold = 0, linger }: Props) => {
+  return [...text].map((char, i) => {
+    const isLast = i === text.length - 1;
+    const style = {
+      "--delay": `${delay + (i + 1) * speed}ms`,
+      "--hold": `${isLast ? hold : speed}ms`,
+      "--fill": isLast && linger ? "forwards" : "none",
+    } as CSSProperties;
 
-  useEffect(() => {
-    const type = async () => {
-      if (currentText.length < text.length) {
-        if (!isTyping) {
-          await sleep(delay);
-          setIsTyping(true);
-        }
-        await sleep(speed);
-        setCurrentText(text.slice(0, currentText.length + 1));
-      }
-      if (currentText.length === text.length) {
-        await sleep(lingerDuration);
-        if (!linger) setIsTyping(false);
-      }
-    };
-
-    type();
-  }, [currentText.length, text, speed, delay, isTyping, linger, lingerDuration]);
-
-  return (
-    <>
-      <span className={clsx(isTyping && "after:animate-blink after:-ml-[0.25em] after:content-['|']")}>
-        {currentText}
+    return (
+      <span className="typed" style={style} key={i}>
+        {char}
       </span>
-      <br />
-    </>
-  );
+    );
+  });
 };

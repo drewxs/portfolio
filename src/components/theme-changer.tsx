@@ -2,7 +2,6 @@
 
 import clsx from "clsx";
 import { useTheme } from "next-themes";
-import { useSyncExternalStore } from "react";
 
 const teeth = [
   "rotate-45 ease-[cubic-bezier(0.35,1,0.75,1)] dark:rotate-405",
@@ -11,23 +10,16 @@ const teeth = [
   "rotate-0 dark:rotate-360",
 ];
 
-const subscribe = () => () => {};
-
 export const ThemeChanger = () => {
-  const mounted = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
   const { setTheme, resolvedTheme } = useTheme();
 
   const handleThemeToggle = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
 
-  if (!mounted) return null;
   return (
     <button
+      type="button"
       className="relative ml-8 flex size-6 cursor-pointer items-center justify-center"
       aria-label="Toggle theme"
       onClick={handleThemeToggle}

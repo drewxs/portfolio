@@ -1,12 +1,9 @@
-import NextImage, { ImageProps as DefaultImageProps, StaticImageData } from "next/image";
+import { ImageProps, getImageProps } from "next/image";
 
-type ImageProps = DefaultImageProps & {
-  src: StaticImageData;
-  alt: string;
-};
-
+// getImageProps avoids shipping next/image's client component.
 export const Img = (props: ImageProps) => {
-  const { src, alt, ...rest } = props;
+  const { props: img } = getImageProps({ quality: 100, ...props });
 
-  return <NextImage src={src} alt={alt ?? ""} quality={100} {...rest} />;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img {...img} alt={props.alt} />;
 };

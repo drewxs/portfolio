@@ -1,3 +1,4 @@
+import { Endpoints } from "@octokit/types";
 import { StaticImageData } from "next/image";
 
 export type Project = {
@@ -15,3 +16,5 @@ export type Experience = {
   company: string;
   url: string;
 };
+
+export type Repo = Endpoints["GET /user/repos"]["response"]["data"][number];

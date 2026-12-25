@@ -1,14 +1,11 @@
 import { Octokit } from "@octokit/core";
-import { Endpoints } from "@octokit/types";
 
 import { Code } from "@/components/code";
 import { Contact } from "@/components/contact";
 import { Experience } from "@/components/experience";
 import { Hero } from "@/components/hero";
 
-type ReposType = Endpoints["GET /user/repos"]["response"]["data"];
-
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const getRepos = async () => {
   const octokit = new Octokit({ auth: process.env.PERSONAL_ACCESS_TOKEN });
@@ -19,8 +16,7 @@ const getRepos = async () => {
     sort: "created",
     direction: "desc",
   });
-  const repos: ReposType = res.data;
-  return repos;
+  return res.data;
 };
 
 const Home = async () => {

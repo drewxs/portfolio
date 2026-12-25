@@ -35,6 +35,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
   alternates: { canonical: meta.domain },
   robots: { index: true },
   applicationName: "AXS",

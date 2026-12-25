@@ -1,5 +1,3 @@
-@use "sass:map";
-
 // Themes
 $primary: #02111b;
 $secondary: #393e44;
@@ -39,12 +37,9 @@ $breakpoints: (
 $font-face-url: "../fonts/Montserrat-Thin.ttf";
 $font-face-format: "ttf";
 
-// Fluid typography
+// Typography
 $font-size: 16px;
 $min-font-size: 14px;
-$max-font-size: 18px;
-$min-vw: map.get($breakpoints, xs);
-$max-vw: map.get($breakpoints, xl);
 
 $grid-gutter: 30px;
 

@@ -6,8 +6,8 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.5;
+  font-size: $min-font-size;
 
-  @include fluid-type($min-vw, $max-vw, $min-font-size, $max-font-size);
   @include breakpoint(lg, up) {
     font-size: $font-size;
   }

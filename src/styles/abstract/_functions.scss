@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "sass:map";
+@use "sass:math";
 @use "variables" as *;
 
 // Return CSS variable with the given color.
@@ -12,7 +15,8 @@
 
 // Converts a hex color to a RGB color.
 @function hex-to-rgb($hex) {
-  @return red($hex), green($hex), blue($hex);
+  @return color.channel($hex, "red", $space: rgb), color.channel($hex, "green", $space: rgb),
+    color.channel($hex, "blue", $space: rgb);
 }
 
 // Returns an RGBA color with the given color and alpha.
@@ -22,15 +26,15 @@
 
 // Strips the unit from a value
 @function strip-unit($value) {
-  @return $value / ($value * 0 + 1);
+  @return math.div($value, $value * 0 + 1);
 }
 
 // Converts a pixel value to a rem value
 @function rem($pixels) {
-  @return #{strip-unit($pixels) / strip-unit($font_size)}rem;
+  @return #{math.div(strip-unit($pixels), strip-unit($font-size))}rem;
 }
 
 // Returns breakpoint value in px for the given key.
 @function breakpoint($key) {
-  @return map-get($breakpoints, $key);
+  @return map.get($breakpoints, $key);
 }

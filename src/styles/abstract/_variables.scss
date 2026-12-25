@@ -1,3 +1,5 @@
+@use "sass:map";
+
 // Themes
 $primary: #02111b;
 $secondary: #393e44;
@@ -41,8 +43,8 @@ $font-face-format: "ttf";
 $font-size: 16px;
 $min-font-size: 14px;
 $max-font-size: 18px;
-$min-vw: map-get($breakpoints, xs);
-$max-vw: map-get($breakpoints, xl);
+$min-vw: map.get($breakpoints, xs);
+$max-vw: map.get($breakpoints, xl);
 
 $grid-gutter: 30px;
 

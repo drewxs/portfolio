@@ -48,7 +48,7 @@ export const ContactForm = () => {
 
   return (
     <form
-      className="bg-primary/5 flex w-full basis-1/2 flex-col rounded-[1.25rem] px-12.5 py-13.75 max-sm:bg-transparent max-sm:p-0"
+      className="flex w-full basis-1/2 flex-col rounded-[1.25rem] bg-primary/5 px-12.5 py-13.75 max-sm:bg-transparent max-sm:p-0"
       onSubmit={handleSubmit}
     >
       <Input name="name" label="Name" autoComplete="name" />
@@ -56,7 +56,7 @@ export const ContactForm = () => {
       <Input name="message" label="Message" multiline />
       <button
         type="submit"
-        className="border-ink bg-ink/90 enabled:hover:bg-ink rounded-lg border-[0.125rem] px-4 py-2 text-white transition-colors duration-200 enabled:cursor-pointer disabled:text-white/50"
+        className="rounded-lg border-[0.125rem] border-ink bg-ink/90 px-4 py-2 text-white transition-colors duration-200 enabled:cursor-pointer enabled:hover:bg-ink disabled:text-white/50"
         disabled={status === "sending"}
       >
         Send

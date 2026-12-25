@@ -4,12 +4,12 @@ import { Icon } from "./icon";
 
 export const RepoCard = ({ repo }: { repo: Repo }) => {
   return (
-    <div className="bg-primary/5 max-sm:shadow-primary/20 dark:bg-steel/18 md:hover:shadow-primary/20 rounded-[0.625rem] px-[2.2rem] pt-[1.8rem] pb-8 transition-[translate,box-shadow,background-color] max-md:p-8 max-sm:shadow-[0_0_1rem] md:hover:-translate-y-[4%] md:hover:shadow-[0.125rem_0.625rem_1.25rem_0.125rem]">
+    <div className="rounded-[0.625rem] bg-primary/5 px-[2.2rem] pt-[1.8rem] pb-8 transition-[translate,box-shadow,background-color] max-md:p-8 max-sm:shadow-[0_0_1rem] max-sm:shadow-primary/20 md:hover:-translate-y-[4%] md:hover:shadow-[0.125rem_0.625rem_1.25rem_0.125rem] md:hover:shadow-primary/20 dark:bg-steel/18">
       <h3 className="mb-2 text-2xl/normal font-medium">{repo.name}</h3>
       <p className="mb-4 line-clamp-2 max-w-[100ch] opacity-70">{repo.description}</p>
       <p className="mb-[0.6rem] max-w-[100ch] text-[0.8rem] italic opacity-60">{repo.language}</p>
       <a
-        className="group hover:text-primary focus:text-primary flex max-w-max overflow-hidden transition-colors"
+        className="group flex max-w-max overflow-hidden transition-colors hover:text-primary focus:text-primary"
         href={repo.html_url}
         target="_blank"
       >

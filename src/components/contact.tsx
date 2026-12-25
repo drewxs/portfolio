@@ -21,7 +21,7 @@ export const Contact = () => {
           </div>
           <div>
             <a
-              className="hover:text-primary focus:text-primary mb-5 flex max-w-max items-center gap-4 transition-colors"
+              className="mb-5 flex max-w-max items-center gap-4 transition-colors hover:text-primary focus:text-primary"
               href={`mailto:${data.email}`}
             >
               <Icon className="size-[1em]" name="envelope" />

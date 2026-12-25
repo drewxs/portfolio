@@ -57,7 +57,7 @@
   }
 
   html {
-    @apply bg-background text-foreground text-[14px] antialiased transition-colors lg:text-[16px];
+    @apply bg-background text-[14px] text-foreground antialiased transition-colors lg:text-[16px];
     text-rendering: optimizeLegibility;
 
     &:focus-within {

@@ -24,18 +24,18 @@ export const ThemeChanger = () => {
       aria-label="Toggle theme"
       onClick={handleThemeToggle}
     >
-      <div className="bg-steel absolute inset-0 rounded-full" />
+      <div className="absolute inset-0 rounded-full bg-steel" />
       {teeth.map((className) => (
         <div
           className={clsx(
-            "bg-steel absolute -left-[10%] h-1/4 w-[120%] rounded-[0.125rem] transition-[rotate] duration-1000",
+            "absolute -left-[10%] h-1/4 w-[120%] rounded-[0.125rem] bg-steel transition-[rotate] duration-1000",
             className,
           )}
           key={className}
         />
       ))}
       <div className="absolute size-1/2 rounded-full bg-[hsl(45_100%_70%)]" />
-      <div className="dark:bg-primary absolute size-1/4 rounded-full bg-[hsl(45_100%_40%)] transition-[translate,width,height] dark:size-1/2 dark:-translate-x-[35%]" />
+      <div className="absolute size-1/4 rounded-full bg-[hsl(45_100%_40%)] transition-[translate,width,height] dark:size-1/2 dark:-translate-x-[35%] dark:bg-primary" />
     </button>
   );
 };

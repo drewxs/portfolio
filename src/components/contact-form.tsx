@@ -2,7 +2,7 @@
 
 import { SubmitEvent, useState } from "react";
 
-import { contact } from "@/data";
+import { contact } from "@/data/contact";
 import { sendMessage } from "@/utils/send-message";
 
 import { Input } from "./input";

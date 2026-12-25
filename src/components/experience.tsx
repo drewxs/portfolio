@@ -1,18 +1,16 @@
 import { experience } from "@/data";
 
 import { ExperienceCard } from "./experience-card";
+import { Section } from "./section";
 
 export const Experience = () => {
   return (
-    <section className="home section experience">
-      <div className="container">
-        <h1 className="experience-title">Timeline</h1>
-        <div className="experience-list">
-          {experience?.map((exp) => (
-            <ExperienceCard experience={exp} key={exp._id} />
-          ))}
-        </div>
+    <Section title="Timeline" titleClassName="mb-16">
+      <div className="flex flex-col items-center">
+        {experience?.map((exp) => (
+          <ExperienceCard experience={exp} key={exp._id} />
+        ))}
       </div>
-    </section>
+    </Section>
   );
 };

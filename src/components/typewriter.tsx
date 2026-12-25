@@ -38,7 +38,9 @@ export const Typewriter = ({ text, speed = 50, delay = 200, linger = false, ling
 
   return (
     <>
-      <span className={clsx("typewriter", { typing: isTyping })}>{currentText}</span>
+      <span className={clsx(isTyping && "after:animate-blink after:-ml-[0.25em] after:content-['|']")}>
+        {currentText}
+      </span>
       <br />
     </>
   );

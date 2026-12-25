@@ -1,3 +1,4 @@
+import { Container } from "./container";
 import { Typewriter } from "./typewriter";
 
 const data = {
@@ -13,14 +14,14 @@ export const Hero = () => {
   const line2Delay = delay + data.line2.length * speed + line1Delay;
 
   return (
-    <section className="home hero">
-      <div className="container">
-        <h1>
+    <section className="flex min-h-screen w-full items-center justify-center py-8 pl-2">
+      <Container className="flex items-center">
+        <h1 className="mb-4 text-5xl/normal font-medium">
           <Typewriter text={data.line1} speed={speed} delay={delay} />
           <Typewriter text={data.line2} speed={speed} delay={line1Delay} lingerDuration={0} />
           <Typewriter text=" " speed={speed} delay={line2Delay} linger />
         </h1>
-      </div>
+      </Container>
     </section>
   );
 };

@@ -5,9 +5,9 @@ import { Source_Code_Pro } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { meta } from "@/data";
-import "@/styles/_main.scss";
 import { Wrapper } from "@/types";
 
+import "./globals.css";
 import { Providers } from "./providers";
 
 const sourceCodePro = Source_Code_Pro({
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 const Layout = ({ children }: Wrapper) => {
   return (
     <html className={sourceCodePro.className} lang="en" suppressHydrationWarning>
-      <body>
+      <body className="min-h-screen">
         <Providers>
           <Navbar />
           <main>{children}</main>

@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "@fortawesome/fontawesome-svg-core/styles.css" layer(base);
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-*: initial;
+  --color-black: #040404;
+  --color-white: #dcdce1;
+  --color-mist: #dadeee;
+  --color-ink: #02111b;
+  --color-steel: #393e44;
+
+  --breakpoint-*: initial;
+  --breakpoint-xs: 480px;
+  --breakpoint-sm: 768px;
+  --breakpoint-md: 1080px;
+  --breakpoint-lg: 1200px;
+
+  --default-transition-duration: 500ms;
+  --default-transition-timing-function: cubic-bezier(0.4, 1, 0.7, 1);
+
+  --animate-blink: blink 1s cubic-bezier(0.4, 1, 0.7, 1) infinite;
+  --animate-halo: halo 2s ease-out infinite;
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes halo {
+    0% {
+      box-shadow: 0 0 0 0 var(--foreground);
+    }
+    50% {
+      box-shadow: 0 0 0 0.3em --alpha(var(--foreground) / 10%);
+    }
+    100% {
+      box-shadow: 0 0 0 0 --alpha(var(--foreground) / 10%);
+    }
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+}
+
+@layer base {
+  :root {
+    --background: var(--color-black);
+    --foreground: var(--color-white);
+    --primary: var(--color-steel);
+    --autofill: #fff;
+  }
+
+  [data-theme="light"] {
+    --background: var(--color-mist);
+    --foreground: var(--color-black);
+    --primary: var(--color-ink);
+    --autofill: var(--color-black);
+  }
+
+  html {
+    @apply bg-background text-foreground text-[14px] antialiased transition-colors lg:text-[16px];
+    text-rendering: optimizeLegibility;
+
+    &:focus-within {
+      @apply motion-safe:scroll-smooth;
+    }
+  }
+
+  ::selection {
+    @apply bg-foreground/50 text-background;
+    text-shadow: 0 0 0.1em var(--background);
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2.5;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-primary/10;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary;
+  }
+
+  /* An endless transition is the only way to suppress the browser's autofill background. */
+  input:autofill {
+    transition: background-color 5000s ease-in-out;
+    -webkit-text-fill-color: var(--autofill);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
